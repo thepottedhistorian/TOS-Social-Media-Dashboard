@@ -23,12 +23,12 @@ The **Social Media Content Hub & Automation Toolkit** is a web-based editorial m
 Managing recurring digital communications for a non-profit organization involves coordinating weekly post schedules, series themes, graphic assets, and volunteer contributors. Relying solely on raw spreadsheet rows makes it hard to spot missing graphics, track multi-channel post statuses, or review copy on mobile devices. I built this system to give non-technical editors a clean visual dashboard while automating repetitive status updates, tab syncing, and weekly gap alerts behind the scenes.
 
 ### Key Features
-* **Searchable Web App Dashboard:** Converts spreadsheet rows into a responsive Bootstrap 5 card and modal interface with real-time keyword search and status filtering.
-* **Automated Multi-Tab Distribution:** Reads a master editorial planner, parses multi-select category tags, and mirrors posts into dedicated daily tracking tabs with color-coded status indicators.
-* **Scheduled Publishing Sweeps:** Runs an hourly time-driven trigger that automatically updates past-due "Scheduled" posts to "Published" across all tracking tabs.
-* **Automated Gap & Asset Audits:** Scans the content calendar for unassigned slots or missing graphic attachments and emails diagnostic summaries to the media team.
-* **In-Sheet Editor Tools & Built-In Help:** Includes a custom Google Sheets sidebar for quick date-jumping and sorting, plus an embedded documentation modal for volunteer onboarding.
-* **Environment-Agnostic Configuration:** Isolates organization branding, tab names, and email recipients inside `PropertiesService` so the codebase can be deployed cleanly for any group.
+- **Searchable Web App Dashboard:** Converts spreadsheet rows into a responsive Bootstrap 5 card and modal interface with real-time keyword search and status filtering.
+- **Automated Multi-Tab Distribution:** Reads a master editorial planner, parses multi-select category tags, and mirrors posts into dedicated daily tracking tabs with color-coded status indicators.
+- **Scheduled Publishing Sweeps:** Runs an hourly time-driven trigger that automatically updates past-due "Scheduled" posts to "Published" across all tracking tabs.
+- **Automated Gap & Asset Audits:** Scans the content calendar for unassigned slots or missing graphic attachments and emails diagnostic summaries to the media team.
+- **In-Sheet Editor Tools & Built-In Help:** Includes a custom Google Sheets sidebar for quick date-jumping and sorting, plus an embedded documentation modal for volunteer onboarding.
+- **Environment-Agnostic Configuration:** Isolates organization branding, tab names, and email recipients inside `PropertiesService` so the codebase can be deployed cleanly for any group.
 
 ### My Role
 I designed, developed, tested, and maintain the entire platform using a combination of traditional web and script development, editorial workflow design, and AI-assisted coding workflows. My work covers defining the spreadsheet data model, building the Bootstrap 5 frontend and Google Sheets sidebar, writing the Google Apps Script distribution and audit engines, and maintaining the live society deployment.
@@ -37,11 +37,14 @@ I designed, developed, tested, and maintain the entire platform using a combinat
 
 ## 📸 Interface & Dashboard Previews
 
-> *Screenshots using sanitized sample data can be added to `docs/images/` and linked here:*
-> - **Responsive Web App Dashboard & Search View** (`docs/images/tos-webapp-dashboard.png`)
-> - **Post Copy & Graphic Asset Preview Modal** (`docs/images/tos-post-modal.png`)
-> - **Master Editorial Planner & Color-Coded Status Sheet** (`docs/images/tos-sheets-planner.png`)
-> - **In-Sheet Administrative Sidebar & Editor Guide** (`docs/images/tos-in-app-sidebar.png`)
+* **Campaign Strategy & Series Matrix:**  
+  ![Campaign Strategy and Series Matrix](docs/images/tos-sheets-strategy.png)
+
+* **Master Weekly Editorial Planner:**  
+  ![Master Weekly Editorial Planner](docs/images/tos-sheets-planner.png)
+
+* **Custom Digital Steward Automation Menu:**  
+  ![Custom Digital Steward Automation Menu](docs/images/tos-sheets-steward-menu.png)
 
 ---
 
