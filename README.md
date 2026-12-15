@@ -8,21 +8,48 @@
 [![Content License](https://img.shields.io/badge/Content%20License-CC%20BY--NC%204.0-lightgrey.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Status](https://img.shields.io/badge/Status-Production%20Active-brightgreen?style=flat-square)](https://github.com/)
 
-An environment-agnostic, enterprise-ready content stewardship platform engineered with **Google Apps Script (V8 Engine)**, **Bootstrap 5**, and **CSS3**. This system bridges the gap between high-level editorial strategy and daily platform execution by converting a flat Google Sheets matrix into a dynamic, mobile-responsive dashboard.
-
-The architecture is entirely decoupled; all private organization branding, workspace tab names, and daily routing targets are managed securely via Google Apps Script `PropertiesService`, leaving the source code clean, sanitized, and ready for public hosting or version control.
-
 **Digital Media Manager & Developer:** Rebecca Short (*The Potted Historian*)  
 **Affiliations:** Triad Orchid Society | Mystic Oaks Trading Co.  
 **Repository:** `TOS-Social-Media-Dashboard`  
 
 ---
 
+## 📋 Project Overview
+
+### What It Does
+The **Social Media Content Hub & Automation Toolkit** is a web-based editorial management dashboard and workflow automation suite built on Google Apps Script, Google Sheets, and Bootstrap 5. It turns a structured content planning spreadsheet into a mobile-responsive web application where editors can search posts, preview graphics, route scheduled content across daily tracking tabs, and audit upcoming calendar gaps.
+
+### Why I Built It
+Managing recurring digital communications for a non-profit organization involves coordinating weekly post schedules, series themes, graphic assets, and volunteer contributors. Relying solely on raw spreadsheet rows makes it hard to spot missing graphics, track multi-channel post statuses, or review copy on mobile devices. I built this system to give non-technical editors a clean visual dashboard while automating repetitive status updates, tab syncing, and weekly gap alerts behind the scenes.
+
+### Key Features
+* **Searchable Web App Dashboard:** Converts spreadsheet rows into a responsive Bootstrap 5 card and modal interface with real-time keyword search and status filtering.
+* **Automated Multi-Tab Distribution:** Reads a master editorial planner, parses multi-select category tags, and mirrors posts into dedicated daily tracking tabs with color-coded status indicators.
+* **Scheduled Publishing Sweeps:** Runs an hourly time-driven trigger that automatically updates past-due "Scheduled" posts to "Published" across all tracking tabs.
+* **Automated Gap & Asset Audits:** Scans the content calendar for unassigned slots or missing graphic attachments and emails diagnostic summaries to the media team.
+* **In-Sheet Editor Tools & Built-In Help:** Includes a custom Google Sheets sidebar for quick date-jumping and sorting, plus an embedded documentation modal for volunteer onboarding.
+* **Environment-Agnostic Configuration:** Isolates organization branding, tab names, and email recipients inside `PropertiesService` so the codebase can be deployed cleanly for any group.
+
+### My Role
+I designed, developed, tested, and maintain the entire platform using a combination of traditional web and script development, editorial workflow design, and AI-assisted coding workflows. My work covers defining the spreadsheet data model, building the Bootstrap 5 frontend and Google Sheets sidebar, writing the Google Apps Script distribution and audit engines, and maintaining the live society deployment.
+
+---
+
+## 📸 Interface & Dashboard Previews
+
+> *Screenshots using sanitized sample data can be added to `docs/images/` and linked here:*
+> - **Responsive Web App Dashboard & Search View** (`docs/images/tos-webapp-dashboard.png`)
+> - **Post Copy & Graphic Asset Preview Modal** (`docs/images/tos-post-modal.png`)
+> - **Master Editorial Planner & Color-Coded Status Sheet** (`docs/images/tos-sheets-planner.png`)
+> - **In-Sheet Administrative Sidebar & Editor Guide** (`docs/images/tos-in-app-sidebar.png`)
+
+---
+
 ## 🏗️ System Architecture & File Layout
 
-The platform splits operations into isolated frontend UI templates, backend data processors, and static assets:
+Under the hood, the platform bridges high-level editorial strategy and daily execution by separating operations into isolated frontend UI templates, backend data processors, and static assets:
 
-```text
+~~~text
 TOS-Social-Media-Dashboard/
 │
 ├── Code.gs                    # Main controller, doGet routing, thumbnail caching, and API handlers
@@ -38,7 +65,7 @@ TOS-Social-Media-Dashboard/
 ├── appsscript.json            # Google Apps Script manifest declaring OAuth scopes and V8 runtime
 ├── TOSMembershipApp2026.pdf   # Integrated campaign collateral asset for distribution workflows
 └── README.md                  # Central system documentation and deployment guide
-```
+~~~
 
 ### Backend Engines (`.gs` files)
 - **`Code.gs`**: The primary controller routing the Web App interface (`doGet()`) and compiling custom user interface menus (`onOpen()`). It handles thumbnail caching, serves Base64-encoded binary media streams to bypass CORS, and generates on-demand planning gap and status metrics.
@@ -60,7 +87,7 @@ TOS-Social-Media-Dashboard/
 
 ## 🔄 Core Automation & Workflow Data Flow
 
-```text
+~~~text
 [ Master Planner Sheet ]
           │
           ├──> [ Distribution.gs ] ──> Dynamic Tag Parsing ──> Mirrored Category/Day Tabs
@@ -71,9 +98,9 @@ TOS-Social-Media-Dashboard/
                      │
                      ▼
            [ Status Evaluation ]
-           - Scheduled 🟢 (Time <= Now) ──> Automatically Promoted to Published ✅
-           - Audit Calendar Gaps ───────> [ Availability Report.gs ] ──> Email Alert
-```
+- Scheduled 🟢 (Time <= Now) ──> Automatically Promoted to Published ✅
+- Audit Calendar Gaps ───────> [ Availability Report.gs ] ──> Email Alert
+~~~
 
 1. **Strategic Entry**: Content is logged in the Master Planner sheet with standard metadata tags (Status, Series, Date, Body, Media Link).
 2. **Distribution Sweeps**: The Steward manual sync reads the master tracking array, dynamically matches categories to target daily sheets, and builds distinct calendar logs complete with color-coded conditional safety states (e.g., Scheduled 🟢, Needs Content 🔴).
@@ -92,9 +119,9 @@ To deploy this repository into your Google Workspace project, navigate to **Proj
 | `MAIN_PLANNER_TAB` | `Weekly Planner` | Defines the master sheet string identifier the system reads during content rendering and routing. |
 | `STRATEGY_TAB` | `Campaign Strategy` | Targets the strategy matrix row settings to populate backend marketing brief fields. |
 | `TARGET_DAILY_TABS` | `Master,Monday,Tuesday,Wednesday...` | A strict comma-separated string list mapping sheet execution targets for status sweeps and daily distribution. |
-| `NOTIFICATION_EMAIL` | `digitalmediamanager@triadorchidsociety.org` | Primary recipient for automated gap audits and script execution alerts. |
+| `NOTIFICATION_EMAIL` | `media@example.org` | Primary recipient for automated gap audits and script execution alerts. |
 
-```javascript
+~~~javascript
 function setSystemProperties() {
   PropertiesService.getScriptProperties().setProperties({
     'ORGANIZATION_NAME': 'YOUR_ORGANIZATION_NAME',
@@ -104,7 +131,7 @@ function setSystemProperties() {
     'NOTIFICATION_EMAIL': 'YOUR_NOTIFICATION_EMAIL@domain.org'
   });
 }
-```
+~~~
 
 ---
 
@@ -120,9 +147,9 @@ function setSystemProperties() {
 
 ## ⚖️ License & Attribution
 
-```text
+~~~text
 Copyright (c) 2026 Rebecca Short (The Potted Historian) / Triad Orchid Society
-```
+~~~
 
 This repository contains both software automation source code and administrative documentation. Assets are governed to encourage open technical collaboration while protecting original authorship and organizational attribution:
 
